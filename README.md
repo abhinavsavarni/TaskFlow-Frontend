@@ -1,70 +1,425 @@
-# Getting Started with Create React App
+# TaskFlow – Full Stack Task Management Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+TaskFlow is a modern full-stack task management application inspired by Kanban-style workflows. It allows users to create boards, manage tasks, organize work visually, and track progress through customizable stages.
 
-## Available Scripts
+The project is split into two repositories:
 
-In the project directory, you can run:
+* **Frontend:** React + Tailwind CSS based UI
+* **Backend:** Node.js + Express + MongoDB REST API
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+# Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Authentication
 
-### `npm test`
+* User Registration
+* User Login
+* JWT-based Authentication
+* Persistent Login using Local Storage
+* Protected API Routes
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Board Management
 
-### `npm run build`
+* Create task boards
+* Delete boards
+* Automatic default boards for new users:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+  * To Do
+  * In Progress
+  * Review
+  * Done
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Task Management
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+* Create tasks
+* Edit tasks
+* Delete tasks
+* Move tasks between boards
+* Priority levels:
 
-### `npm run eject`
+  * Low
+  * Medium
+  * High
+* Due dates
+* Tags support
+* Assignee field
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## UI/UX
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+* Responsive modern interface
+* Drag-and-drop task movement
+* Multiple task views
+* Clean dashboard design
+* Interactive task cards
+* Icons powered by Lucide React
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# Tech Stack
 
-## Learn More
+## Frontend
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+* React 19
+* Tailwind CSS
+* Lucide React Icons
+* Fetch API
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Backend
 
-### Code Splitting
+* Node.js
+* Express.js
+* MongoDB
+* Mongoose
+* JWT Authentication
+* bcryptjs
+* CORS
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+# Project Structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Frontend Structure
 
-### Making a Progressive Web App
+```bash
+TaskFlow-Frontend-main/
+│
+├── public/
+├── src/
+│   ├── App.js
+│   ├── App.css
+│   ├── index.js
+│   └── index.css
+│
+├── package.json
+├── postcss.config.js
+└── .env
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Backend Structure
 
-### Advanced Configuration
+```bash
+TaskFlow-Project-main/
+│
+├── server.js
+├── package.json
+└── .gitignore
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+# Backend API Endpoints
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Authentication Routes
 
-### `npm run build` fails to minify
+| Method | Endpoint             | Description                |
+| ------ | -------------------- | -------------------------- |
+| POST   | `/api/auth/register` | Register a new user        |
+| POST   | `/api/auth/login`    | Login user                 |
+| GET    | `/api/auth/me`       | Get current logged in user |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Board Routes
+
+| Method | Endpoint          | Description    |
+| ------ | ----------------- | -------------- |
+| GET    | `/api/boards`     | Get all boards |
+| POST   | `/api/boards`     | Create a board |
+| DELETE | `/api/boards/:id` | Delete a board |
+
+## Task Routes
+
+| Method | Endpoint         | Description   |
+| ------ | ---------------- | ------------- |
+| GET    | `/api/tasks`     | Get all tasks |
+| POST   | `/api/tasks`     | Create a task |
+| PUT    | `/api/tasks/:id` | Update task   |
+| DELETE | `/api/tasks/:id` | Delete task   |
+
+## Health Check
+
+| Method | Endpoint      | Description         |
+| ------ | ------------- | ------------------- |
+| GET    | `/api/health` | Server status check |
+
+---
+
+# Database Models
+
+## User Model
+
+```js
+{
+  email,
+  password,
+  name,
+  createdAt
+}
+```
+
+## Board Model
+
+```js
+{
+  userId,
+  name,
+  color,
+  position,
+  createdAt
+}
+```
+
+## Task Model
+
+```js
+{
+  userId,
+  boardId,
+  title,
+  description,
+  priority,
+  assignee,
+  tags,
+  dueDate,
+  position,
+  createdAt
+}
+```
+
+---
+
+# Installation Guide
+
+# 1. Clone Repositories
+
+```bash
+git clone <frontend-repo-url>
+git clone <backend-repo-url>
+```
+
+---
+
+# 2. Setup Backend
+
+## Navigate to Backend Folder
+
+```bash
+cd TaskFlow-Project-main
+```
+
+## Install Dependencies
+
+```bash
+npm install
+```
+
+## Create `.env`
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+PORT=5000
+```
+
+## Start Backend Server
+
+### Development
+
+```bash
+npm run dev
+```
+
+### Production
+
+```bash
+npm start
+```
+
+Backend runs on:
+
+```bash
+http://localhost:5000
+```
+
+---
+
+# 3. Setup Frontend
+
+## Navigate to Frontend Folder
+
+```bash
+cd TaskFlow-Frontend-main
+```
+
+## Install Dependencies
+
+```bash
+npm install
+```
+
+## Create `.env`
+
+```env
+REACT_APP_API_URL=http://localhost:5000/api
+```
+
+## Start Frontend
+
+```bash
+npm start
+```
+
+Frontend runs on:
+
+```bash
+http://localhost:3000
+```
+
+---
+
+# Authentication Flow
+
+1. User registers or logs in
+2. Backend validates credentials
+3. JWT token is generated
+4. Token stored in browser localStorage
+5. Frontend sends token in Authorization headers
+6. Protected routes validate token using middleware
+
+---
+
+# Key Functionalities Explained
+
+## Drag and Drop Workflow
+
+The frontend stores the dragged task in component state and updates the task’s board assignment dynamically when dropped into another board.
+
+## Protected Routes
+
+The backend uses JWT middleware to:
+
+* Verify token validity
+* Fetch authenticated user
+* Restrict unauthorized access
+
+## Default Board Creation
+
+When a new user registers, the backend automatically creates four starter workflow boards.
+
+---
+
+# Deployment
+
+## Frontend Deployment
+
+The frontend is configured to work with:
+
+* Vercel
+* Netlify
+* Render
+
+## Backend Deployment
+
+The backend can be deployed on:
+
+* Render
+* Railway
+* Cyclic
+* VPS servers
+
+## MongoDB Hosting
+
+Recommended:
+
+* MongoDB Atlas
+
+---
+
+# Security Features
+
+* Password hashing using bcryptjs
+* JWT authentication
+* CORS protection
+* Protected API endpoints
+* User-specific board and task isolation
+
+---
+
+# Future Improvements
+
+Possible enhancements for the project:
+
+* Real-time collaboration
+* Team workspaces
+* Task comments
+* File uploads
+* Notifications
+* Calendar integration
+* Activity logs
+* Dark mode
+* Search and filtering
+* Role-based access control
+
+---
+
+# Scripts
+
+## Frontend Scripts
+
+```bash
+npm start
+npm run build
+npm test
+```
+
+## Backend Scripts
+
+```bash
+npm start
+npm run dev
+```
+
+---
+
+# Environment Variables
+
+## Frontend
+
+```env
+REACT_APP_API_URL=
+```
+
+## Backend
+
+```env
+MONGODB_URI=
+JWT_SECRET=
+PORT=
+```
+
+---
+
+# Learning Outcomes From This Project
+
+This project demonstrates:
+
+* Full-stack application architecture
+* REST API development
+* JWT authentication
+* MongoDB schema design
+* React state management
+* CRUD operations
+* Secure authentication systems
+* Frontend-backend integration
+* Deployment workflow
+
+---
+
+# Author
+
+Developed as a full-stack task management system using React, Express, and MongoDB.
+
+---
+
+# License
+
+This project is open-source and available under the MIT License.
